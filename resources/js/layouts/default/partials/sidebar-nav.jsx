@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, router, usePage } from '@inertiajs/react'
 
-import { filterAllowedMenu } from './helpers.cjs'
+import { filterAllowedMenu } from './helpers.js'
 import {
     LogOut,
     MonitorDot,

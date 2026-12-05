@@ -13,18 +13,26 @@ export default defineConfig({
         tailwindcss(),
     ],
     build: {
-        rollupOptions: {
+        rolldownOptions: {
             output: {
-                manualChunks: {
-                    lodash: ['lodash'],
-                    dayjs: ['dayjs'],
-                    sonner: ['sonner'],
-                    reactapexcharts: ['react-apexcharts'],
-                    'react-json-pretty': ['react-json-pretty'],
+                codeSplitting: {
+                    groups: [
+                        { name: 'lodash', test: /node_modules[\\/]lodash/ },
+                        { name: 'dayjs', test: /node_modules[\\/]dayjs/ },
+                        { name: 'sonner', test: /node_modules[\\/]sonner/ },
+                        {
+                            name: 'reactapexcharts',
+                            test: /node_modules[\\/]react-apexcharts/,
+                        },
+                        {
+                            name: 'react-json-pretty',
+                            test: /node_modules[\\/]react-json-pretty/,
+                        },
+                    ],
                 },
             },
         },
-        chunkSizeWarningLimit: '571kB',
+        chunkSizeWarningLimit: 571,
     },
     server: {
         hmr: { host: 'localhost' },
